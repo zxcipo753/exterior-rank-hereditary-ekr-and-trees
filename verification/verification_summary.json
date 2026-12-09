@@ -1,0 +1,273 @@
+{
+  "bag_specialization": {
+    "unit_determinants_and_generic_minors": 13,
+    "with_merged_lifts": 9
+  },
+  "clique_block_padding": 45,
+  "clique_plus_isolates": {
+    "common_vector_rows": 15572,
+    "positive_losses": 952,
+    "tight_positive_losses": 889
+  },
+  "exhaustive_five_label_sampling": {
+    "exception_families_over_hosts": 1531200,
+    "hereditary_hosts": 1450,
+    "strict_proper_incidence_checks": 1440,
+    "subspace_incidence_checks": 71050
+  },
+  "field_prime": 1009,
+  "fractional_star_ownership": {
+    "all_piece_constraints": 1568,
+    "budget": 10,
+    "core_piece_ranks": [
+      7,
+      7,
+      7
+    ],
+    "dual": "21/2",
+    "primal": "21/2"
+  },
+  "independent_exception_comparisons": 72,
+  "induced_graph_triples": {
+    "cycle_4": {
+      "eligible_induced_supports": 3,
+      "maximal_families": 2132
+    },
+    "one_edge": {
+      "eligible_induced_supports": 22,
+      "maximal_families": 11680
+    },
+    "path_3": {
+      "eligible_induced_supports": 12,
+      "maximal_families": 7345
+    },
+    "path_4": {
+      "eligible_induced_supports": 6,
+      "maximal_families": 3190
+    },
+    "triangle": {
+      "eligible_induced_supports": 7,
+      "maximal_families": 3310
+    },
+    "two_edges": {
+      "eligible_induced_supports": 9,
+      "maximal_families": 4260
+    }
+  },
+  "mixed_two_point_allocations": {
+    "families": 30,
+    "simultaneous_inequalities": 1080
+  },
+  "obstructions": {
+    "adaptive_facet_cover": {
+      "actual_degree": 4,
+      "required_load": 6,
+      "vertices": 5
+    },
+    "bipartite_corona": {
+      "color_classes_failing": 2,
+      "mu": 4,
+      "vertices": 8
+    },
+    "one_edge_subhost_scores": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      3,
+      3
+    ],
+    "signed_path_level": -1,
+    "smaller_eligible_labelled_graphs": 12,
+    "unequal_tail_certificates": [
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        2,
+        3,
+        5
+      ]
+    ]
+  },
+  "one_residual_edge_trees": [
+    {
+      "arms_at_endpoints": [
+        2,
+        4
+      ],
+      "full_maximum_stars": 6,
+      "maximizers": 6,
+      "maximum_star": 55,
+      "mu": 6,
+      "optimum": 55,
+      "positive_rank_slices": 22,
+      "rank": 3,
+      "rank_level_size": 227,
+      "search_nodes": 969,
+      "vertices": 14
+    },
+    {
+      "arms_at_endpoints": [
+        2,
+        5
+      ],
+      "full_maximum_stars": 7,
+      "maximizers": 7,
+      "maximum_star": 78,
+      "mu": 7,
+      "optimum": 78,
+      "positive_rank_slices": 29,
+      "rank": 3,
+      "rank_level_size": 375,
+      "search_nodes": 16279,
+      "vertices": 16
+    },
+    {
+      "arms_at_endpoints": [
+        2,
+        6
+      ],
+      "maximum_star": 379,
+      "mu": 8,
+      "positive_rank_slices": 93,
+      "rank": 4,
+      "rank_level_size": 1516,
+      "vertices": 18
+    },
+    {
+      "arms_at_endpoints": [
+        3,
+        7
+      ],
+      "maximum_star": 2625,
+      "mu": 10,
+      "positive_rank_slices": 386,
+      "rank": 5,
+      "rank_level_size": 10283,
+      "vertices": 22
+    }
+  ],
+  "overlapping_facets": {
+    "common_vertex_gluings": 28,
+    "odd_block_majorities": [
+      {
+        "rank": 3,
+        "uncentered_maximum": 19
+      },
+      {
+        "rank": 5,
+        "uncentered_maximum": 251
+      }
+    ],
+    "three_active_facets": 17,
+    "triangle_families": 48,
+    "triangle_optima": [
+      {
+        "full_maximum_stars": 6,
+        "maximizers": 6,
+        "optimum": 5,
+        "rank": 2
+      },
+      {
+        "full_maximum_stars": 9,
+        "maximizers": 12,
+        "optimum": 19,
+        "rank": 3
+      }
+    ],
+    "two_facet_foldings": 28
+  },
+  "residual_pair_transversals": [
+    {
+      "common_points": 3,
+      "exceptions": 1,
+      "maximum": 0
+    },
+    {
+      "common_points": 1,
+      "exceptions": 2,
+      "maximum": 4
+    },
+    {
+      "common_points": 2,
+      "exceptions": 2,
+      "maximum": 1
+    },
+    {
+      "common_points": 0,
+      "exceptions": 3,
+      "maximum": 7
+    },
+    {
+      "common_points": 1,
+      "exceptions": 3,
+      "maximum": 3
+    },
+    {
+      "common_points": 2,
+      "exceptions": 3,
+      "maximum": 0
+    }
+  ],
+  "sampling_and_avoidance": {
+    "avoidance": 252,
+    "simplex_equalities": 7,
+    "strict_subspaces": 85,
+    "subspaces": 336
+  },
+  "small_intersecting_cores": {
+    "simplex_witness": {
+      "c": 5,
+      "fixed_pair_trace": 6,
+      "fixed_singleton_trace": 4,
+      "m": 9,
+      "r": 4
+    },
+    "weighted_core_queries": 64
+  },
+  "triple_classification": {
+    "grounds": {
+      "6": {
+        "center": 6,
+        "few_exceptions": 590,
+        "three_point_cover": 428
+      },
+      "7": {
+        "center": 7,
+        "few_exceptions": 2870,
+        "three_point_cover": 3215,
+        "three_point_majority": 35
+      },
+      "8": {
+        "center": 8,
+        "few_exceptions": 10080,
+        "three_point_cover": 13792,
+        "three_point_majority": 56
+      }
+    },
+    "maximal_families": 31087,
+    "same_vector_host_comparisons": 427461,
+    "strict_uncentered": 270673
+  },
+  "two_host_levels": {
+    "cross_intersections": 1020,
+    "integral_couplings": 28,
+    "sharp_thresholds": 7
+  },
+  "two_point_covers": {
+    "comparisons": 336,
+    "ranks": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "strict_uncentered": 148
+  }
+}

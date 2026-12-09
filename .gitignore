@@ -1,0 +1,9 @@
+/draft_logs/
+/manuscript/*.pdf
+/manuscript/*.log
+/manuscript/*.aux
+/manuscript/*.out
+*.synctex.gz
+__pycache__/
+*.py[cod]
+.DS_Store

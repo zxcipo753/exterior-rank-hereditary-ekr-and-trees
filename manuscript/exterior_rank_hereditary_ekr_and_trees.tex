@@ -1,0 +1,385 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.07in,right=1.07in,top=.86in,bottom=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\definecolor{ink}{HTML}{244C5B}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Exterior-rank sampling, cross-intersecting hereditary families, and the Holroyd\textendash{}Talbot conjecture},pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Extremal set theory and independent sets in graphs},pdfkeywords={Hereditary families, exterior algebra, intersecting triples, independent sets in trees, 05D05, 05C05, 05C69, 15A75}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\I}{\mathcal I}
+\newcommand{\E}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ext}{\bigwedge\nolimits}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\para}[1]{\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\msc}{05D05, 05C05, 05C69, 15A75}
+\raggedbottom
+\setlength{\emergencystretch}{1.4em}
+\title{\vspace{-1.4em}\Large\bfseries Exterior-rank sampling, cross-intersecting hereditary families, and the Holroyd--Talbot conjecture}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.
+ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+\qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let every facet of a finite hereditary family have at least \(m\) vertices. Represent its vertices by general-position columns in dimension \(m\). The exterior product of a uniform \(s\)-face lies in a given subspace with probability at most the relative dimension of that subspace. The bound is strict for proper nonzero subspaces in intermediate degrees if every facet has more than \(m\) vertices. We deduce a disjoint coupling between levels of two different hereditary families and simultaneous star bounds for intersecting families with a two-point cover. In particular the hereditary Holroyd--Talbot bound holds for triples at minimum facet size six, with uniqueness of the star form from seven. A second argument allows labels to be identified after a martingale allocation has been fixed. It gives mixed-rank bounds for a clique with isolated vertices and both Holroyd--Talbot conclusions for trees in which the internal vertices without a leaf neighbor induce at most one edge. We also prove the star bound for unions of \(2r\)-vertex facets of vertex multiplicity at most two.
+\end{abstract}
+\noindent\small\textit{2020 Mathematics Subject Classification.} \msc.\\
+\textit{Keywords.} Hereditary families, exterior algebra, intersecting triples, independent sets in trees.\normalsize
+
+\section{Uniform faces and simultaneous star bounds}
+A uniform face of a union of simplices need not be obtained by first choosing a simplex and then choosing a uniform face in it. Take two four-point facets with three points in common. With an equal choice of facet, a shared pair is sampled twice as often as a private pair. No choice of facet probabilities can make all nine pairs equally likely. What survives for uniform faces is a dimension bound in exterior space. On a simplex of size \(m\) its proof is just the independence of the exterior basis. Theorem~\ref{t:sampling} gives the same bound on every hereditary family of minimum facet size \(m\).
+
+We use the following conventions. All grounds are finite. A hereditary family is a nonempty family closed under taking subsets. A facet is an inclusion-maximal member, and \(\mu(\HH)\) is the smallest facet size. Write \(\HH^{(k)}\) for its \(k\)-element members and \(d_x^{(k)}(\HH)\) for the number of these containing \(x\). A missing label has degree zero. In a graph we use the same notation for its independence complex \(\I(G)\). A family is intersecting if any two of its members meet, and is centered if all its members share a point. The full \(x\)-star in a level consists of all its members containing \(x\). A host is \(r\)-EKR if a full star attains the largest size of an intersecting \(r\)-family. It is strictly \(r\)-EKR if every maximizer is a full star. Binomial coefficients outside their usual range are zero.
+
+Write \(\Delta(O)\) for the probability distributions on a nonempty ground \(O\). For a family \(\B\) on \(O\), we seek \(p\in\Delta(O)\) satisfying
+\begin{equation}\label{e:alloc}
+ |\B\cap\HH^{(k)}|\ \le\ \sum_{x\in O}p_x d_x^{(k)}(\HH).
+\end{equation}
+The quantifier on \(p\) matters. Once chosen for \(\B\), it must work even if the host is replaced by an unrelated complex. Hosts may omit labels or contain additional labels of mass zero. Over \(\RR\), any fixed finite general-position representation extends to additional labels by avoiding finitely many proper subspaces. For uniform families with a two-point cover, the two masses are obtained from a single pair of annihilating exterior subspaces (Theorem~\ref{t:cover}). For triples, a family that requires a three-point cover already has at most ten members. Ten is exactly the size of a star on a six-point facet. These two facts give Theorem~\ref{t:triples}.
+
+Holroyd and Talbot proposed the graph bound at \(\mu\ge2r\) and its strict form at \(\mu>2r\)~\cite{ht}. Borg formulated the hereditary version and proved bounds under larger minimum-facet hypotheses~\cite{borg,borgsurvey}. Kupavskii's sufficient conditions include \(\mu\ge C r\log r\) together with \(\mu\ge C r\log^2(\mu/r)\) for ordinary intersection~\cite{kup}. A preprint of Yongjiang Wu dated December 1, 2026 announces the bound and star characterization at \(\mu\ge3r\)~\cite{wu}. Our argument concerns the boundary \(2r\) for the classes specified here. Scott and Wilmer developed exterior analogues of local LYM and intersection inequalities using initial monomials~\cite{sw}. Here the probability measure is prescribed by the host, while the columns and the subspace are arbitrary.
+
+The graph argument begins with a different obstacle. After a support vertex of a tree is shifted to a leaf, traces of different sizes must be compared with the \emph{same} distribution. Our companion paper~\cite{pw} treats singleton labels and independent sets of witnesses. Identifying the endpoints of a residual edge preserves intersection but can turn two sets into one. Theorem~\ref{t:clique} recovers the lost copies with the same distribution. The resulting tree theorem allows any number of branches. Hurlbert and Kamat proved the chordal bound with an isolated vertex~\cite{hk}. Bulavka and Woodroofe proved strictness for near-cones of sufficient depth~\cite{bw}. Frankl and Hurlbert obtain size-dependent ranges for sparse graphs and for trees with boundedly many vertices of degree at least three~\cite{fh}. Carrion, Fuentes, Joseph and Nappo treat pendant constructions over complete graphs and give examples for pendant paths~\cite{cfjn}. Hurlbert surveys these graph questions~\cite{survey}. The general tree and hereditary conjectures remain beyond the conclusions proved here.
+
+\section{Sampling in an exterior power}
+Fix an ordering of the labels and put \(v_A=\bigwedge_{i\in A}v_i\) in that order, with \(v_\varnothing=1\). General position in dimension \(m\) means that every set of at most \(m\) columns is independent. Over \(\RR\) one can take \(v_i=(1,t_i,\ldots,t_i^{m-1})\) with distinct \(t_i\).
+\begin{theorem}[Exterior-rank sampling]\label{t:sampling}
+Let \(\mu(\K)\ge m\), \(0\le s\le m\), and let the labels have general-position columns in an \(m\)-dimensional vector space \(V\) over any field admitting such columns. For uniform \(A\in\K^{(s)}\) and any subspace \(W\subseteq\ext^s V\),
+\begin{equation}\label{e:sampling}
+ \Pr(v_A\in W)\ \le\ \frac{\dim W}{\binom ms}.
+\end{equation}
+If \(\mu(\K)>m\), \(0<s<m\), and \(0<\dim W<\binom ms\), the inequality is strict.
+\end{theorem}
+\begin{proof}
+For \(s>0\) expose a uniform ordering of \(A\). In a host of minimum facet size \(h\), the chance that a fixed \(i\) belongs to \(A\) is at most \(s/h\). Indeed, in a fixed containing facet of each face through \(i\), exchange \(i\) for one of at least \(h-s\) unused points. Each avoiding face has at most \(s\) inverse exchanges. Thus the first label has probabilities \(q_i\le 1/h\).
+
+Put \(L_i=v_i\wedge\ext^{s-1}V\). For any \(m\)-set \(M\) of labels,
+\begin{equation}\label{e:basis}
+ \sum_{i\in M}\dim(W\cap L_i)\ \le\ s\dim W.
+\end{equation}
+Over \(\RR\), choose the inner product making this particular basis orthonormal. In its induced exterior basis the orthogonal projections satisfy \(\sum_{i\in M}\Pi_{L_i}=sI\), since each basis element contains \(s\) labels. Extending an orthonormal basis of \(W\cap L_i\) inside \(W\) gives \(\dim(W\cap L_i)\le\tr(\Pi_W\Pi_{L_i})\). Summing proves~\eqref{e:basis}. Only dimensions survive this calculation, so the metric can be chosen anew for each \(M\).
+
+Over an arbitrary field, order the exterior basis and denote by \(P(U)\) the possible leading indices of vectors of \(U\). Row reduction gives \(|P(U)|=\dim U\). Every pivot of \(W\cap L_i\) is a pivot of \(W\) indexed by a set containing \(i\). Each pivot of \(W\) is thus counted at most \(s\) times, proving~\eqref{e:basis}.
+
+The polytope of probability vectors bounded by \(1/m\) is a scaled hypersimplex. It is the convex hull of uniform laws on \(m\)-sets. At an extreme point two interior coordinates could be perturbed in opposite directions, and exactly one interior coordinate is impossible by the sum constraint. Consequently \(\sum_i q_i\dim(W\cap L_i)\le(s/m)\dim W\). Given first label \(i\), the remaining face is uniform in the \((s-1)\)-level of its link, whose facets have size at least \(m-1\). Modulo \(v_i\), the other columns remain in general position. Wedging with \(v_i\) identifies \(\ext^{s-1}(V/\langle v_i\rangle)\) with \(L_i\). Induction on \(s\), starting with the scalar \(1\) at \(s=0\), now gives
+\[
+ \Pr(v_A\in W)\le
+ \frac{\sum_i q_i\dim(W\cap L_i)}{\binom{m-1}{s-1}}
+ \le \frac{\dim W}{\binom ms}.
+\]
+
+For strictness use the cap \(1/(m+1)\) and decompose on \((m+1)\)-sets. Within each such set average~\eqref{e:basis} over the \(m\)-subsets. Equality in the average requires equality in every basis. In a basis attaining equality, \(W\) is coordinate. Indeed equality exhausts the pivot bound for every \(i\) in every ordering. Order the coordinates containing \(i\) first. The number of pivots there is the rank of the coordinate projection of \(W\) onto \(L_i\), so its image equals \(W\cap L_i\). Each coordinate projection preserves \(W\). Products of these projections and their complements isolate the individual exterior coordinates.
+
+Write the extra column as \(u=\sum_{j=1}^m a_j e_j\) in the first basis. Every \(a_j\ne0\). If \(e_J\in W\) and \(i\in J\), express \(e_J\) in the basis replacing \(e_i\) by \(u\). Its coefficient on \(e_{J-\{i\}+\{j\}}\) is nonzero for each \(j\notin J\). As \(W\) is coordinate in the new basis, all these neighbors also belong to \(W\). Single exchanges connect the \(s\)-subsets, so a nonzero \(W\) would be the full space. Each \((m+1)\)-set therefore gives strict inequality for the subspaces in the statement.
+\end{proof}
+
+\para{Avoidance and sharpness} Suppose \(r+s=m\), and let \(\mathcal E\) be any family of \(r\)-sets, including sets outside the host. The pairing of complementary exterior powers into \(\ext^m V\) is perfect, as is seen by pairing complementary basis sets. Faces meeting every \(E\) lie in the annihilator of the span of the \(v_E\). Hence
+\begin{equation}\label{e:avoid}
+ \Pr\bigl(A\cap E=\varnothing\text{ for some }E\in\mathcal E\bigr)
+ \ \ge\ \frac{\dim\spn\{v_E:E\in\mathcal E\}}{\binom mr}.
+\end{equation}
+On the simplex of \(m\) labels, distinct exceptions have distinct complementary faces and independent wedges. This gives equality for every choice of exceptions. Coordinate subspaces on that simplex also attain~\eqref{e:sampling}.
+
+\begin{samepage}
+\begin{corollary}[Two hereditary hosts]\label{c:couple}
+Let \(s,t\ge1\), \(\mu(\HH_1),\mu(\HH_2)\ge s+t\). If every member of an \(s\)-family \(\A\) meets every member of a \(t\)-family \(\B\), then
+\[
+ \frac{|\A\cap\HH_1^{(s)}|}{|\HH_1^{(s)}|}
+ +\frac{|\B\cap\HH_2^{(t)}|}{|\HH_2^{(t)}|}\le1.
+\]
+Uniform faces of the respective levels admit a coupling in which they are always disjoint. Both assertions have sharp threshold \(s+t\).
+\end{corollary}
+\end{samepage}
+\begin{proof}
+Represent the combined ground in dimension \(s+t\) over \(\RR\). The two exterior spans annihilate each other, so their dimensions sum to at most \(\binom{s+t}s\). Apply Theorem~\ref{t:sampling} separately. In the bipartite disjointness graph of the two levels, take any left subfamily \(U\) and the right faces outside its neighborhood. Their cross-intersection inequality says that the neighborhood has at least the relative size of \(U\). Replace each left vertex by as many copies as there are right vertices and conversely. Every group of left copies now has at least as many right neighbors as copies. A maximum matching saturates the left side. Otherwise alternating paths from an unmatched vertex either augment the matching or reach a set of left vertices with fewer right neighbors. A uniform matching edge gives the required marginals. On the same simplex of size \(s+t-1\), the two full levels are cross-intersecting.
+\end{proof}
+
+Borg obtained a maximizing pair for the unnormalized sum of two nonempty cross-intersecting families on levels of one compressed host at \(\mu\ge s+t\)~\cite{borguniform}. He also studied sums and products for several families on one hereditary host~\cite{borgcross}. Here the normalization allows two unrelated hosts. With the same host and the same intersecting family on both sides at rank \(s\), Corollary~\ref{c:couple} gives half the level as an upper bound. On a simplex of more than \(2s\) vertices a star occupies less than half the level. Sampling inside links will recover the individual star degrees.
+
+\section{Allocations from a cover or a small set of exceptions}
+A two-point cover divides a level into three relevant pieces. The doubly covered faces already have the right weight. On each exclusive piece there is a whole hereditary level available for sampling, even if the other cover point is absent from the host.
+
+\begin{theorem}[Two-point covers]\label{t:cover}
+Let \(\B\) be an intersecting \(r\)-family with a cover \(\{x,y\}\), \(r\ge1\). One probability on \(\{x,y\}\) satisfies~\eqref{e:alloc} at rank \(r\) for every \(\HH\) with \(\mu(\HH)\ge2r\). The inequality is strict if the selected subfamily in the host is uncentered and \(\mu(\HH)>2r\). For an intersecting family with the same cover and nonempty members of size at most \(R\), one probability on the cover satisfies~\eqref{e:alloc} simultaneously at every \(k\le R\) for every \(\mu(\HH)\ge R+k\).
+\end{theorem}
+\begin{proof}
+Let \(\A_x\) be the tails \(B\setminus\{x\}\) for members containing \(x\) alone of the two cover points. Define \(\A_y\) symmetrically. An empty exclusive family leaves a common cover point, which gets unit mass. This also settles rank one. Otherwise put \(s=r-1\), \(D=\binom{2s}s\), and use general-position columns in dimension \(2s\) for the remaining labels. The two tail families cross-intersect. Their respective wedge ranks \(a,b\) thus satisfy \(a+b\le D\). Take
+\[
+                  p_x=a/D,\qquad p_y=1-a/D.
+\]
+The \(x\)-only tails in the host form the \(s\)-level of the link at \(x\) with \(y\) deleted. A link at a present point drops minimum facet size by at most one. So does deletion of one point, since a maximal surviving face extends only by the deleted point. Thus this level has minimum facet size at least \(2s\). Theorem~\ref{t:sampling} bounds the selected fraction by \(a/D\), and the \(y\)-only fraction by \(b/D\). Missing stars contribute zero. Faces through both points have weight one. This proves the uniform assertion. If the selected family is uncentered, both exclusive slices occur, and \(0<a,b<D\). Above the threshold the link-deletions have minimum facet size at least \(2s+1\), so their bounds are strict. The following lemma supplies the mixed assertion, since padding leaves the two original points a cover.
+\end{proof}
+
+\begin{samepage}
+\begin{lemma}[Clique-block padding]\label{l:pad}
+Suppose every intersecting uniform \(R\)-family has an allocation for all hereditary hosts at \(\mu\ge2R\). Then every intersecting family \(\C\) of nonempty sets of size at most \(R\) on a nonempty ground \(O\) has one allocation for all \(k\le R\) at \(\mu\ge R+k\). It suffices to have the premise for the padded families below. Any common prescribed support in \(O\) is retained.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+For each positive integer \(M\), introduce \(R-1\) disjoint blocks of \(M\) new labels. Pad each member of \(\C\) to size \(R\) in all ways with new labels. The resulting uniform family still intersects. Choose its allocation \(p^{(M)}\) and take a subsequence on which the restrictions to \(O\) converge, with limit \(p\) of mass at most one.
+
+For a rank-\(k\) query set \(t=R-k\). Join the host to the complex allowing at most one point in each of the first \(t\) blocks, omitting the other blocks. Each facet adds \(t\) points, so the new minimum is at least \(2R\). Every surviving \(k\)-member has \(M^t\) distinct lifts. The degree of an old \(x\) is
+\[
+ \sum_{j=0}^t\binom tj M^j d_x^{(R-j)}(\HH).
+\]
+A new label in an active block has degree \(O(M^{t-1})\), uniformly in that label, since its own block is fixed. The total mass on new labels is at most one. If \(t=0\) all new degrees vanish. Divide the uniform bound by \(M^t\) and pass to the same subsequence for each query. The leading coefficient on \(x\) is \(d_x^{(k)}(\HH)\). Distribute any unused mass on \(O\). For allocations supported on a prescribed old set there was no loss of mass.
+\end{proof}
+
+\begin{corollary}[Independent exceptions]\label{c:exceptions}
+Suppose the members \(E_1,\ldots,E_t\) of an intersecting \(r\)-family that miss \(x\) have independent wedges in some general-position representation in \(\RR^{2r-1}\). One allocation works across all hereditary hosts with \(\mu\ge2r\). It gives strict inequality for an uncentered selected subfamily at \(\mu>2r\). The hypothesis holds if the diversity (the least number missed by a point) is at most \(r\), or if the exceptions to \(x\) use at most \(2r-1\) labels.
+\end{corollary}
+\begin{proof}
+Write \(D=\binom{2r-1}{r-1}\). Give \(1-t/D\) to \(x\) and add \(1/(rD)\) to each point of each exception, counting repetitions. Independence gives \(t\le D\). In the link of \(x\),~\eqref{e:avoid} excludes at least a \(t/D\) fraction of the star tails, since a selected tail must meet every exception. Each surviving exception contributes at least one, since every one of its \(r\) points has degree at least \(D\) in a containing facet. For \(r\ge2\) each of these degrees exceeds \(D\) above the threshold, and an uncentered subfamily has a surviving exception. Rank one is immediate.
+
+For \(t\le r\), fix \(E_j\) and choose one point in \(E_\ell\setminus E_j\) for each other exception. Those at most \(r-1\) columns, together with the columns of \(E_j\), are independent. Extend their span on the chosen points to an \((r-1)\)-space complementary to \(\spn(v_i:i\in E_j)\). Its top wedge separates \(v_{E_j}\) from the other exception wedges. If the total support has size at most \(2r-1\), all the exception wedges are distinct members of one exterior basis.
+\end{proof}
+
+\section{Intersecting triples}
+For triples, the only covering number left by Theorem~\ref{t:cover} is three. We record the classical numerical fact in a form that also explains why the star on a six-point facet is large enough.
+
+\begin{lemma}[The ten-triple bound {\cite[\S4.2]{fot}}]\label{l:ten}
+An intersecting triple family with covering number three has at most ten members.
+\end{lemma}
+\begin{proof}
+No pair \(a,b\) occurs in more than three triples, since an edge missing \(a,b\) must contain every third point. Suppose first that three extensions occur, with third points forming \(C\). The only edge avoiding \(a,b\) is \(C\). The \(a\)-only and \(b\)-only tails are cross-intersecting pair families \(U,V\), all of whose pairs hit \(C\). For each \(z\in C\), a tail at \(a\) must miss \(z\), since \(\{b,z\}\) is not a cover. The same holds with \(a,b\) exchanged. Both families have at least two pairs.
+
+We show \(|U|+|V|\le6\). If the larger family, say \(U\), has at least four pairs, it contains two disjoint pairs. Indeed an intersecting family of four distinct pairs is a star, and a center outside \(C\) admits only three spokes into \(C\). Thus \(V\) is contained in the four transversals of two disjoint pairs. If \(V\) itself contains disjoint pairs, \(U\) must be all four of their transversals, and only the two original pairs hit all four. Otherwise \(V\) is intersecting. Three intersecting pairs form a triangle or three spokes. Only its own edges hit a triangle in pairs. Three spokes here must have a center outside \(C\), and a pair meeting them all and hitting \(C\) has at most three choices. Hence \(|V|=2\) in the remaining case. Its two edges share a point outside \(C\), so their transversals meeting \(C\) are the three possible spokes and the pair of their other ends. This gives the claimed sum and at most \(3+1+6=10\) triples.
+
+Suppose now that every pair occurs at most twice. If the maximum point degree is at most four, an edge meets at most \(1+3(4-1)=10\) edges including itself. Otherwise take a point \(x\) of degree \(d\ge5\). Its link graph has maximum degree at most two. Every triple avoiding \(x\) covers its \(d\) edges, so \(d\le6\), and all such triples are minimum three-vertex covers of the link on its nonisolated vertices. Each path or cycle component with \(\ell\) edges needs \(\lceil\ell/2\rceil\) cover vertices. For a path of even length there is one minimum cover, and a path of odd length \(2a-1\) has \(a+1\) (choose where the alternating pattern changes). An even cycle has two and an odd cycle has \(\ell\) (choose the adjacent pair in the minimum cover). These counts also follow by taking complements of maximum independent sets along the path or cycle.
+
+For \(d=6\) all component lengths must be even, with at most one cycle, so there are at most two covers. For \(d=5\) there is a single odd component. If its length is five it gives at most five covers. Length three gives at most three, with one even path of length two. Length one gives two choices and the remaining even components give at most two. In each case \(d\) plus the number of covers is at most ten. All triples on five points attain ten.
+\end{proof}
+
+\begin{theorem}[Hereditary triples]\label{t:triples}
+Every intersecting triple family \(\B\) on \(O\ne\varnothing\) has a probability \(p\) satisfying~\eqref{e:alloc} for every hereditary host with \(\mu\ge6\). Every such host is \(3\)-EKR, strictly so at \(\mu\ge7\). For each intersecting family of nonempty sets of sizes at most \(R\le3\), a single \(p\) works for every rank \(1\le k\le R\) and every host with \(\mu\ge R+k\).
+\end{theorem}
+\begin{proof}
+The empty family is immediate. Every member is a cover. At covering number one use the center, and at covering number two apply Theorem~\ref{t:cover}. Otherwise put \(b=|\B|\le10\) by Lemma~\ref{l:ten}. Draw a uniform member and then a uniform one of its points. Each point of a surviving member has host degree at least \(\binom52=10\). The three degree terms contributed by each surviving member therefore total at least \(10/b\ge1\). At \(\mu\ge7\) these degrees are at least fifteen, giving strictness. A centered maximizer fills its star. For \(R=3\) apply Lemma~\ref{l:pad}. At \(R=2\) an edge is already a two-point cover, and \(R=1\) is immediate. All triples on five labels exceed any star on those five. Placed on six labels, they tie the maximum star without sharing a point. Both thresholds are sharp.
+\end{proof}
+
+\subsection{Explicit elementary weights}
+There is also a proof that gives weights with a common denominator at most thirty in every uniform instance. For a center use unit mass, and for covering number three use the preceding weights with denominator \(3b\le30\). For a two-point cover remove its two labels from the respective exclusive triples as in Theorem~\ref{t:cover}. If one tail family has at most three pairs, a cover point misses at most three members. Otherwise both have at least four pairs. Two disjoint pairs on one side force all four transversals on the other, which in turn admit only the two original pairs. Hence one side forms a star with at least four spokes. Every pair on the other side uses the same center \(z\). All triples then use at least two of the three points \(x,y,z\).
+
+In this last case give the three points mass \(1/3\) each. Let \(f_j\) count all host triples with \(j\) of these points. In a containing facet of a face counted by \(f_2\), replace one core point by an unused outside point. There are at least \(2(\mu-4)\) choices and at most four inverse choices from a face counted by \(f_1\). Thus \(f_1\ge f_2\), strictly when \(\mu>6\) and \(f_2>0\). The sum of the three degrees is \(f_1+2f_2+3f_3\ge3(f_2+f_3)\). An uncentered selection contains a face counted by \(f_2\).
+
+It remains to handle a center \(x\) with \(1\le t\le3\) exceptions. Give \(1-t/10\) to \(x\) and add \(1/30\) to each point of each exception. Each surviving exception contributes at least one as above. To pay for the reduction in the mass at \(x\), it suffices to exclude a \(t/10\) fraction of the pairs in its link. Put \(C_0=\bigcap_{j=1}^t E_j\), \(h=|C_0|\), \(M=\binom{5-h}2\). The link has minimum facet size at least five. Conditional on avoiding previously deleted points, the pair is uniform in the deletion. The one-point exchange estimate in Theorem~\ref{t:sampling} gives
+\[
+ \Pr(A\cap C_0=\varnothing)\ \ge\
+ \prod_{j=0}^{h-1}\left(1-\frac2{5-j}\right)=\frac M{10}.
+\]
+There are at least \(M\) surviving pairs. The greatest possible numbers of pairs outside \(C_0\) meeting every residual \(E_j\setminus C_0\) are as follows.
+\[
+\begin{array}{l@{\qquad}rrrrrr}\toprule
+ (t,h)&(1,3)&(2,2)&(2,1)&(3,2)&(3,1)&(3,0)\\ \midrule
+ \text{maximum}&0&1&4&0&3&7\\ \bottomrule
+\end{array}
+\]
+An empty residual accounts for the first entry. Two residuals are distinct singletons or disjoint pairs, and three singletons cannot be hit by a pair. Three residual pairs with no common point form a triangle or include two disjoint edges. A third distinct edge misses at least one of the four transversals of those disjoint edges. Finally, for three triples with empty common intersection, their three double intersections have disjoint blocks of positive sizes \(u,v,w\). Any two sizes sum to at most three. A hitting pair uses one double block and a point of the remaining triple. Subtracting the pairs counted twice gives \(3(u+v+w)-uv-uw-vw\). The size patterns \(1,1,1\) and \(1,1,2\) give six and seven. The triples \(123,124,345\) attain seven.
+
+Each table entry is at most \(M-t\). The conditional probability of missing an exception is therefore at least \(t/M\), giving the required \(t/10\) unconditionally. If \(x\) is absent its star needs no estimate. At \(\mu\ge7\) every surviving exception contributes strictly more than one. This proves strictness for uncentered selections directly from the explicit weights.
+
+\subsection{The cost of assigning each piece to a star}
+One might try to handle larger covering numbers by applying Theorem~\ref{t:sampling} separately inside stars. Formally, a piece at \(x\) is any subfamily containing \(x\) in every member. Its cost is the rank of its tail wedges in dimension \(2r-1\), using general-position columns. Give pieces nonnegative weights covering each member to weight at least one. A total weighted cost at most \(\binom{2r-1}{r-1}\) would yield~\eqref{e:alloc} by sampling in the links. The following example measures exactly what this procedure loses.
+
+\begin{proposition}\label{p:ownership}
+On three core points \(a,b,c\) and four other labels \(Y\), take all triples using at least two core points. The minimum fractional cost is \(21/2\), exceeding the rank budget ten. Seven labels are necessary for a rank-three obstruction of this kind.
+\end{proposition}
+\begin{proof}
+Give weight zero to \(abc\) and \(7/8\) to each of the twelve remaining members. At \(a\) their tails are \(by,cy\) for \(y\in Y\). In dimension five the four \(b\)-wedges form a basis of \(v_b\wedge V\), and similarly for \(c\). Those spaces meet precisely in \(\langle v_b\wedge v_c\rangle\), as a basis extending \(v_b,v_c\) shows. No three of either group span this line, since \(v_b,v_c\) with any three of the \(v_y\) are independent. Thus the eight wedges have rank seven and every proper subcollection is independent. Adding the zero-weight tail \(bc\) preserves the bound by rank. Symmetry handles the other core points. At a point of \(Y\) the three core-pair wedges are independent. Every piece therefore costs at least the sum of its member weights, so every fractional cover costs at least \(12\cdot7/8\). Conversely take half of each full core-centered piece. All three have rank seven, and every triple is covered. On at most six labels, pairing complementary triples in a six-set bounds every intersecting family by ten. One singleton piece per member then suffices. This example has covering number two and admits the uniform core allocation. The universal budget for separate star ranks already fails here. Using it at covering number at least three in higher ranks would require an additional, class-specific estimate.
+\end{proof}
+
+\section{Identifying labels after the allocation}
+Suppose the edges \(T\cup\{a\}\) and \(T\cup\{b\}\) project to the same index set when \(a\) and \(b\) are identified. A bound for the image will count only one of them. We first prove an estimate for distinct images under any such identification. The next section will account for their multiplicities.
+
+\begin{lemma}[An exterior--Hodge martingale for bag identification]\label{l:bags}
+Let \(\A\) be an intersecting family of nonempty sets of size at most \(R\) on \(O\ne\varnothing\). There is a probability \(p\) on \(O\) with the following property. Take any disjoint nonempty sets of labels \(L_1,\ldots,L_m\subseteq O\) and \(1\le k\le R\) with \(m\ge R+k\). Let \(b\) be the number of distinct \(k\)-sets of indices represented by a member of \(\A\) using one label in each indicated bag and no other labels. Then
+\begin{equation}\label{e:bag}
+ b\ \le\ \binom{m-1}{k-1}\,p\Bigl(\bigcup_i L_i\Bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the full argument, beginning with the singleton-bag martingale of~\cite{pw}. Give each label an independent standard Gaussian column in the oriented Euclidean space \(V=\RR^{2R}\). In \(L=\ext^R V\), of dimension \(N=\binom{2R}R\), form
+\[
+ W=\sum_{A\in\A}v_A\wedge\ext^{R-|A|}V,\qquad
+ Z=\Pi_W-\Pi_{\star W}.
+\]
+Here \(\star\) is the Hodge isometry pairing complementary exterior basis elements with their oriented signs. Any two generating products wedge to zero because they repeat a column. Hence \(W\perp\star W\) and \(\|Z\|_{\HS}^2=2\dim W\le N\). The distribution of the columns is invariant under signed coordinate permutations. The Hodge operator commutes with such an action up to its determinant, which disappears on subspaces. On the exterior basis the coordinate sign changes distinguish any two different indices, so \(\E Z\) is diagonal. Permutations make its diagonal constant, and its trace is zero. Thus \(\E Z=0\).
+
+For \(E\subseteq O\) let \(P_E\) be conditional expectation given its columns. Reveal the columns in a fixed order \(x_1,\ldots,x_n\), let \(J_i=\{x_1,\ldots,x_i\}\), and let \(D_i=P_{J_i}Z-P_{J_{i-1}}Z\). Assign mass \(\E\|D_i\|_{\HS}^2/N\) to \(x_i\). Orthogonality of martingale differences bounds the total by one. Place the rest arbitrarily. Independence gives \(P_E P_J=P_{E\cap J}\) by integrating out the other coordinates. Thus \(P_E D_i\) vanishes off \(E\), and on \(E\) these are orthogonal differences in the restricted order. Contraction gives
+\begin{equation}\label{e:mart}
+ \E\|P_E Z\|_{\HS}^2
+   =\sum_{i:\,x_i\in E}\E\|P_E D_i\|_{\HS}^2
+   \le Np(E).
+\end{equation}
+If the revealed generators span a \(d\)-space inside \(W\), \(P_E Z\) acts there as \(+I\), and on its Hodge image as \(-I\). Indeed one can choose a revealed orthonormal basis by Gram--Schmidt and condition the action of \(Z\) on each basis vector. The two spaces are orthogonal, giving \(2\E d\le Np(E)\).
+
+First let \(m=R+k\), \(E=\bigcup_i L_i\). The represented index sets form an intersecting \(k\)-family \(\B\) on \([m]\), because a common label lies in a common bag. Choose one original representative per index set. Multiply its wedge by each standard exterior basis element of degree \(R-k\). The resulting matrix has polynomial entries in the revealed columns. Specialize all columns of \(L_i\) to the \(i\)-th standard vector in \(V\). Every coordinate \(R\)-set \(J\subseteq[2R]\) containing some \(B\in\B\) is now represented by the signed basis column obtained with tail \(J\setminus B\). Hence a minor of order
+\[
+ d_0=\bigl|\{J\in\tbinom{[2R]}R:B\subseteq J\text{ for some }B\in\B\}\bigr|
+\]
+takes value \(1\) or \(-1\). A nonzero polynomial vanishes with probability zero under independent Gaussian coordinates (induct on the number of variables using the univariate root bound). The revealed rank is consequently at least \(d_0\) almost surely in the original independent model.
+
+To estimate the shadow, take a uniform cyclic order on \([m]\), \(m\ge2k\). At most \(k\) length-\(k\) intervals can belong to \(\B\). Given a winning start at \(0\), all other possible starts occur in the pairs \((-i,k-i)\), \(1\le i<k\). The two starts in each pair give disjoint intervals. If \(h>0\) starts win, extending intervals to length \(j\ge k\) produces at least \(\min(m,h+j-k)\) starts, since a nonempty proper set of starts grows by at least one on adding its one-step translate. This is at least \(jh/k\). Averaging, a uniform \(j\)-set contains a member with probability at least \(jb/(k\binom mk)\), also for \(j=m\). For a uniform \(R\)-set of \([2R]\), the number of its points in \([m]\) is at least \(k\) and has mean \(m/2\). Thus
+\[
+ \frac{d_0}{N}\ge \frac{mb}{2k\binom mk}
+                 =\frac{b}{2\binom{m-1}{k-1}}.
+\]
+Together with~\eqref{e:mart} this gives~\eqref{e:bag}. For \(m>R+k\), sample \(l=R+k\) of the bags uniformly. Each index set survives with probability \(\binom lk/\binom mk\), and the expected revealed mass is \(l p(E)/m\). Averaging the bound on \(l\) bags proves it on \(m\).
+\end{proof}
+
+\begin{theorem}[A clique and isolated vertices]\label{t:clique}
+Let \(F\) consist of a clique \(K\) and isolated vertices, on a nonempty ground. If \(\C\subseteq\I(F)\) is intersecting with nonempty members, then for each \(R\) one probability \(p\) satisfies
+\[
+ |\C\cap\I^{(k)}(F[S])|\le \sum_{x\in S}p_xd_x^{(k)}(F[S])
+ \qquad (1\le k\le R,\ \mu(F[S])\ge R+k)
+\]
+for every induced restriction \(S\).
+\end{theorem}
+\begin{proof}
+Keep members of size at most \(R\). If \(T\cup\{a\}\) and \(T\cup\{b\}\) both occur with distinct \(a,b\in K\), adjoin \(T\). This tail is nonempty. Any original member missing it would need both endpoints to meet the two lifts. Thus every tail meets every original. Being outside \(K\), a tail meeting either lift of a second tail meets that tail too. Apply Lemma~\ref{l:bags} once to this enlarged intersecting family.
+
+Put \(U=S\setminus K\), \(u=|U|\), \(h=|S\cap K|\). For \(h=0\) use singleton bags. Otherwise use the \(u\) singletons of \(U\) and one bag \(S\cap K\), a total of \(u+1=\mu(F[S])\). The distinct projected \(k\)-sets number at most \(\binom u{k-1}p(S)\). For a tail \(T\) with \(h_T\) lifts in the query, the loss is \((h_T-1)_+\le h-1\), positive only for an adjoined tail. For \(k\ge2\), \(u\ge R+(k-1)\). The singleton estimate on \(U\) bounds all losses together by \((h-1)\binom{u-1}{k-2}p(U)\). At \(k=1\) there is no loss. The sum has the required coefficients, since a clique point has degree \(\binom u{k-1}\), and a point in \(U\) has degree
+\[
+ \binom{u-1}{k-1}+h\binom{u-1}{k-2}
+  =\binom u{k-1}+(h-1)\binom{u-1}{k-2}.\qedhere
+\]
+\end{proof}
+
+The clique may vary across queries in an arbitrary ambient graph. Adjoin equal tails from two lifts along \emph{every} ambient edge before choosing \(p\). An adjoined tail is independent and meets every original member. If two added tails were disjoint, the first would need both endpoints of the second edge to meet its two lifts. Thus the same argument works simultaneously on every induced restriction consisting of one clique and isolates.
+
+\section{Trees with at most one residual edge}
+For a tree on at least three vertices write \(Q\) for its support vertices, those with a leaf neighbor. Let \(D\) be the internal vertices with no leaf neighbor. The remaining set \(O=V(T)\setminus Q\) consists of the leaves and \(D\). A shift toward a leaf lets us retain only intersections on \(O\). The possible edge inside \(D\) is exactly where identification in Theorem~\ref{t:clique} is needed.
+
+\begin{theorem}\label{t:tree}
+If \(|E(T[D])|\le1\), then \(T\) is \(r\)-EKR for \(\mu(T)\ge2r\), and strictly \(r\)-EKR for \(\mu(T)>2r\).
+\end{theorem}
+\begin{proof}
+For each \(q\in Q\) choose a leaf \(x=\phi(q)\) adjacent to it. Its closed neighborhood satisfies \(N[x]\subseteq N[q]\). Shift \(q\) to \(x\) in a selected set when its replacement is absent. This preserves legality, cardinality and intersection. Indeed, two moved sets share \(x\). If a moved image missed a stationary set, the originals shared only \(q\), and the stationary set's \(x\)-copy was already present and disjoint from the moved original. Each move raises the total number of labels from \(O\) in the family, so repeated shifts reach a stable family.
+
+The traces on \(O\) now intersect. Otherwise take two members with disjoint traces and in the first replace each common support vertex by its leaf. Stability keeps every successive replacement in the family. The second member avoids each such leaf, so the final pair is disjoint. Taking the same member twice also excludes empty traces. Denote the family of distinct traces by \(\C\).
+
+For an independent \(I\subseteq Q\), let \(S_I=O\setminus N(I)\), where \(N(I)\) is the set of neighbors of its points. Every maximal independent \(M\) of \(T[S_I]\) gives a maximal independent \(I\cup M\) of \(T\). The old vertices are dominated by \(I\cup M\). If \(q\in Q\) were undominated, its leaf \(\phi(q)\) would lie in \(S_I\), and \(M\) would miss \(N[\phi(q)]\subseteq N[q]\). Therefore
+\begin{equation}\label{e:slice}
+                 \mu(T[S_I])\ge\mu(T)-|I|.
+\end{equation}
+The sets with outside part exactly \(I\) have old part of size \(k=r-|I|\). For \(k\ge1\), the right side of~\eqref{e:slice} is at least \(r+k\). Apply Theorem~\ref{t:clique} on \(T[O]\), which has at most one edge, with \(R=r\) and the same \(p\) for all \(I\). The \(k=0\) slice has no selected member and no contribution to an old star. Summing counts every old star member once, so
+\begin{equation}\label{e:tree}
+             |\F|\le \sum_{x\in O}p_x d_x^{(r)}(T)
+                       \le \max_{x\in O}d_x^{(r)}(T).
+\end{equation}
+
+Suppose now that \(\F\) attains the maximum and \(\mu(T)>2r\), \(r\ge2\). Equality holds in every slice bound and in both summands of the clique estimate in the pure slice \(I=\varnothing\). Here \(p(O)=1\), and the \(r\)-traces are exactly the pure members. Identify the two endpoints of the possible edge to one point \(z\). With no edge take the identity. The resulting family of distinct \(r\)-sets on \(n'=\mu(T[O])\ge\mu(T)>2r\) points has size \(\binom{n'-1}{r-1}\). By the elementary rigidity argument below it is a full star at some \(c\). Every projected trace intersects this star. A trace of size at most \(r\) missing \(c\) leaves \(r\) points including \(c\) for a disjoint star member. Thus every projected trace contains \(c\).
+
+An ordinary \(c\) is already a common vertex. If \(c=z\), every \((r-1)\)-tail on the \(n'-1\) ordinary points occurs with at least one endpoint as a pure lift. On two disjoint tails every possible endpoint choice on one must equal every choice on the other. The disjointness graph on these tails is connected and has no isolated vertices. Indeed tails differing by one point have a common disjoint tail, since their union has size \(r\) and \(n'-1-r\ge r-1\). Single exchanges connect the level. Thus all pure lifts use just one endpoint \(e\). If a compressed member missed \(e\), a tail of \(r-1\) ordinary points outside that member would give a disjoint pure \(e\)-lift. In either case the compressed family fills a maximum star.
+
+Finally undo a shift \(q\to x\). A center different from \(x\) must have been present in every original member. If the output center is \(x\), take an independent \(J\subseteq O\) of size \(n'\) containing this leaf, omitting one endpoint of the possible edge. Each output set \(\{x\}\cup T\), \(T\in\binom{J\setminus\{x\}}{r-1}\), has precisely one origin, at \(x\) or at \(q\). Two origins would have left the \(q\)-set in the output. Disjoint tails have the same origin type, so connectivity again makes the type constant. Any input member missing that vertex would miss a pure input lift by \(n'-1-r\ge r-1\). The input also fills a maximum star. Reverse the shifts successively. Rank one is immediate, and trees on at most two vertices have no further eligible rank.
+\end{proof}
+
+\para{Rigidity on a simplex} For completeness we give the classical equality argument~\cite{ekr}. The cyclic interval count in Lemma~\ref{l:bags} gives the numerical EKR bound on \(n\ge2k\) points. For \(n>2k\) shift a maximum \(k\)-family toward smaller indices until stable, replacing a larger label by a missing smaller label only if the new set is absent. The stationary-copy argument above preserves intersection, including when a stationary set contains both shift labels. The members avoiding \(n\) number at most \(\binom{n-2}{k-1}\). The \((k-1)\)-tails through \(n\) intersect, since disjoint tails would allow shifting \(n\) in one to a label outside both tails. Hence their number is at most \(\binom{n-2}{k-2}\). Equality requires equality in both bounds. By induction on \(k\), starting at one, the tails form a full star at \(c\) since \(n-1>2(k-1)\). Any member avoiding \(n,c\) misses a tail through \(c\), so the shifted family has center \(c\). To undo a shift \(j\to i\) with output center \(i\), every \((k-1)\)-tail outside \(i,j\) has exactly one origin type. Disjoint tails force equal types and \(n-2\ge2(k-1)+1\) gives connectivity by single exchanges as above. Sets containing both labels stay fixed. Any other output center persists, proving rigidity.
+
+\para{Reduction for interval graphs} The shift and maximal-extension arguments apply whenever each outside \(q\) has an old neighbor \(x\in O\) with \(N[x]\subseteq N[q]\). They imply that the mixed trace inequality on all induced restrictions of \(G[O]\) at \(\mu\ge R+k\) suffices for the weak graph bound at \(\mu(G)\ge2r\), by taking \(R=r\). In an interval representation, take one representative of each distinct inclusion-minimal interval. Every omitted interval contains such a representative, so the required neighborhood inclusion holds. The retained intervals form a proper interval representation. This reduces the weak conjecture for interval graphs to the indicated simultaneous trace problem on proper interval graphs. Paths can leave arbitrarily many residual edges.
+
+
+\section{Three obstructions for forest traces}
+The following small examples distinguish the mixed trace question from three possible ways of proving it.
+
+\para{A signed separator on six vertices} Take \(a-b-c\) and three isolates \(U\), at rank two. The minimum facet size is four. Give each isolate pair weight \(+1\), each pair from \(b\) to an isolate weight \(-1\), and \(ac\) weight \(-1\). All other legal pairs have weight zero. The full level has signed sum \(3-3-1=-1\). On an induced subhost with at most one edge and \(\mu\ge4\), the sum is nonnegative. If \(b\) occurs, all three isolates are needed and at most one path leaf occurs, giving zero. Without \(b\), both leaves require at least two isolates to offset \(ac\). Thus no nonnegative linear combination of these level indicators gives the original level. This is vertex-minimal for ranks at least two. On at most five points only rank two is eligible. A maximal independent set through a vertex \(v\) has size at most \(n-\deg v\), so \(\mu\ge4\) forces maximum degree at most one. Two edges would already force \(\mu\le3\).
+
+\para{Unequal tails on two matching edges} Take edges \(01,23\), two isolates \(4,5\), and the four independent triples
+\[
+                   024,\qquad 134,\qquad 035,\qquad 125 .
+\]
+They intersect. For unequal tails one might erase competing endpoints from two lifts and retain the union of their other labels. Erasing \(2,3\) in the first two triples produces \(014\), while erasing \(0,1\) in the last two produces \(235\). The certificates are disjoint. Isolates may be added to reach any threshold.
+
+For minimality suppose two disjoint certificates \(P,Q\) arise by erasing edges \(uv,st\), respectively, from pairs of independent lifts. Every original meets \(P\), since missing it would require both \(u\) and \(v\). The two lifts producing \(Q\) therefore force \(s,t\in P\). Likewise \(u,v\in Q\). If the two lifts producing \(P\) both contained \(s\), neither could contain \(t\). The lift at \(t\), whose other labels lie in \(Q\), would then need both \(u,v\) to meet them. The same holds for \(t\). The two lifts must intersect, so \(P\) contains a third label. Symmetry gives \(|Q|\ge3\), proving the lower bound of six.
+
+\para{Projection onto a color class} Attach leaf \(4+i\) to each vertex \(i\) of the path \(0,1,2,3\), forming \(P_4\circ K_1\). Every maximal independent set uses exactly one vertex of each private pair, so \(\mu=4\). The three pairs of leaves on \(4,5,7\) intersect. In the color class containing \(5,7\), the projections of \(45,47\) are disjoint. In the other class the trace of \(57\) is empty. Both color classes of a connected bipartite graph with an edge are maximal independent sets, so \(\mu\ge4\) requires at least eight vertices. A family of one or two intersecting members has a common point and succeeds on its color class. Both sizes of this example are therefore minimal.
+
+\section{Facets that overlap}
+At rank \(r\) a facet of size \(2r\) supplies \(\binom{2r-1}{r-1}\) complementary pairs, and an intersecting family can take at most one from each. When facets overlap the same allowance can be counted more than once. A common point sometimes accounts for every repetition exactly.
+
+\begin{proposition}\label{p:common}
+If all facets have size at least \(2r\), contain \(x\), and meet pairwise in at most \(r\) points, every intersecting \(r\)-family has size at most \(d_x^{(r)}\).
+\end{proposition}
+\begin{proof}
+Every repeated \(r\)-face \(B\) equals the intersection of any two facets containing it, so it contains \(x\). Let \(m_B\) be its multiplicity. For a missing \(B\), at most one incident facet contains a selected face disjoint from \(B\), since the parts of the incident facets outside \(B\) are pairwise disjoint. Adjoin \(B\) locally in \(m_B-1\) incident facets, avoiding the blocked one if present. All additions contain \(x\) and hence are compatible in each local family. In the sum of the local EKR bounds, each repeated selected face was counted \(m_B\) times and each repeated missing face now counts \(m_B-1\) times. Subtracting \(\sum_B(m_B-1)\) from both sides gives the assertion.
+\end{proof}
+
+Adaptive weights on simplex supports can already fail on five points. Take facets \(0123,0124\) at rank two and select the full \(0\)-star. An eligible simplex support of size at least four must be one of the two facets. The edges \(03,04\) force weight at least one on each facet to cover the selection. The load on vertex \(0\) is then at least six, against its actual degree four. On fewer than five vertices eligibility leaves at most one four-point simplex, which suffices.
+
+\begin{theorem}[Boundary facets with vertex multiplicity at most two]\label{t:facets}
+If all facets of \(\HH\) have size \(2r\) and every vertex belongs to at most two facets, then \(\HH\) is \(r\)-EKR.
+\end{theorem}
+\begin{proof}
+Put \(D_r=\binom{2r-1}{r-1}\). It suffices to use facets containing selected members, since adding facets only increases star degrees. A single active facet and rank one are immediate. Every two active facets meet. By Lemma~\ref{l:bags} with singleton bags and \(R=k=r\), their respective counts are at most \(D_r p(F_i)\) with one \(p\). The global count is at most \(2D_r\) since each point occurs at most twice. If some two active facets meet in fewer than \(r\) points, a shared point has degree \(2D_r\) on their union.
+
+We dispose of two active facets with common set \(C\) of size \(c\ge r\). This case also follows from Holroyd and Talbot~\cite[Theorem 14]{ht}. Identify their private parts by any bijection, writing \(d=2r-c\) for their common size. The image is intersecting and has size at most \(D_r\). An image with two distinct lifts uses private points. Its trace on \(C\) meets the trace of every other double image, and is nonempty, by choosing lifts in opposite facets. Write \(\mathcal T\) for these common traces. A trace of size \(j\) has at most \(\binom d{r-j}\) double images, with \(c-r\le j<r\). For \(c-r<j<r\), complementary traces have the same coefficient because \(d=2r-c\). At most one of each complementary pair occurs in \(\mathcal T\), and the star of a fixed \(x\in C\) takes exactly one. At \(j=c-r<c/2\), ordinary EKR bounds the number of traces by the size of the corresponding star. At \(j=0\) both counts vanish. Thus the double images number at most the \(x\)-star members using a private point in one facet. Adding \(D_r\) gives exactly the \(x\)-degree in the union.
+
+If there are at least three active facets and every overlap has size at least \(r\), the overlaps inside each facet are disjoint by vertex multiplicity. There are exactly three facets. Each is the union of two disjoint \(r\)-blocks among \(X_{12},X_{23},X_{31}\), where \(X_{ij}=F_i\cap F_j\). A shared point now has degree \(2D_r-1\). It remains to gain one from the bound \(2D_r\).
+
+Let \(\A_i\) be the selected family in \(F_i\). Each member meets both incident blocks because the other facets are active. For a uniform \(r\)-subset \(A\) of \(F_i\), define \(q_{ij}\) as the probability that \(A\cap X_{ij}\) contains \(B\cap X_{ij}\) for some \(B\in\A_i\). Empty and full portions have positive probability, so \(0<q_{ij}<1\). The marginal on a block is the same from either side, and is invariant under complementation. The two trace families from opposite sides cross-intersect on that block. Their upward closures cannot occur on complementary portions, so \(q_{ij}+q_{ji}\le1\).
+
+Within \(F_i\), condition on the size \(s\) of the portion on \(X_{ij}\). The two portions are independent uniform sets of sizes \(s,r-s\). By nesting uniform sets, the two conditional upward probabilities are respectively increasing and decreasing in \(s\). Their covariance is nonpositive, as is seen by multiplying their differences at two independent copies of \(s\) and taking expectation. Membership in \(\A_i\) requires both events. Hence
+\[
+           |\A_i|/(2D_r)\ \le\ q_{ij}q_{i\ell},
+           \qquad \{i,j,\ell\}=\{1,2,3\}.
+\]
+Independently award each edge \(ij\) to endpoint \(i\) with probability \(q_{ij}\), to \(j\) with probability \(q_{ji}\), and otherwise to neither. The events that a vertex receives both incident edges are mutually exclusive. A cyclic orientation has positive probability and realizes none of them. Their total probability is therefore strictly below one. Summing and using integrality bounds the selection by \(2D_r-1\).
+\end{proof}
+
+For odd \(r\ge3\) the triangle of blocks also exhibits equality without a common point. Take every face containing more than half of \(X_{12}\). The family intersects, and its total intersection is empty. In each of \(F_1,F_2\) exactly one of every complementary pair is selected. Only \(X_{12}\) is counted twice, so the family has size \(2D_r-1\). At rank three this gives nineteen triples.
+
+\section{Intersection on a small core}
+For this last proposition we use the weighted Boolean inequality of Chang, Liu and Liu~\cite[Proposition 5.3]{cll}. It states that every maximal intersecting Boolean family on a finite nonempty ground admits one distribution on the ground that bounds its total weight by the corresponding average of star weights for every decreasing nonnegative weight. Theorems~\ref{t:sampling}--\ref{t:facets} and Corollaries~\ref{c:couple}--\ref{c:exceptions} are independent of this input and of other 2026 preprint results.
+
+\begin{proposition}\label{p:core}
+Let \(\G\) be an intersecting family of nonempty subsets of a \(c\)-point set \(C\), \(c\ge1\). There exists \(p\in\Delta(C)\) such that, in every hereditary host of minimum facet size \(m\ge2r+c-3\), any family of \(r\)-faces with traces on \(C\) in \(\G\) has size at most \(\sum_{i\in C}p_i d_i^{(r)}\).
+\end{proposition}
+\begin{proof}
+Let \(f_J\) count the \(r\)-faces with trace exactly \(J\subseteq C\). For \(i\in J\), \(1\le t=|J|\le r\), choose one containing facet per face and exchange \(i\) for an unused point outside \(C\). Counting choices in both directions gives
+\[
+             (m-r-c+t)f_J\le(r-t+1)f_{J\setminus\{i\}}.
+\]
+At \(t\ge2\) the left coefficient is at least the positive right coefficient, hence \(f_J\le f_{J\setminus\{i\}}\). For \(t>r\) the upper weight is zero. Increase \(f_\varnothing\) to at least the largest singleton weight. The new weight decreases on the entire Boolean cube and agrees with the original weight on all nonempty traces. Extend \(\G\) to a maximal intersecting Boolean family and apply the cited inequality. Its star weight at \(i\) is precisely the host degree there.
+\end{proof}
+For \(r=4,c=5\), a simplex on \(m=9\) points has weight \(\binom42=6\) at each specified two-point trace and \(\binom43=4\) at each specified singleton. Thus the two-to-one monotonicity step can fail exactly one point below the sufficient cutoff. This example concerns the monotonicity condition. The general star question at \(\mu=2r\) remains open here when the family has no small intersecting trace.
+
+\section*{Finite verification}
+The accompanying program checks finite instances with integer, rational and finite-field arithmetic. It enumerates maximal intersecting triples on grounds of six through eight points, verifies explicit allocations, constructs disjoint couplings, and checks the two fractional certificates for Proposition~\ref{p:ownership}. Attach paths of length two to the ends of an edge, two at one end and four or five at the other. Exhaustive searches on the original rank-three levels give maxima \(55\) and \(78\), attained by exactly six and seven full stars, respectively. The program also checks the higher-rank slices, bag minors and overlap counts. The general statements and their equality arguments are proved in the text.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the exterior-rank sampling and hereditary Holroyd--Talbot problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\bibitem{borg} P. Borg, \href{https://doi.org/10.1112/jlms/jdn062}{Extremal \(t\)-intersecting sub-families of hereditary families}, \emph{J. Lond. Math. Soc.} (2) \textbf{79} (2009), no.~1, 167--185.
+\bibitem{borguniform} P. Borg, \href{https://doi.org/10.37236/332}{On cross-intersecting uniform sub-families of hereditary families}, \emph{Electron. J. Combin.} \textbf{17} (2010), no.~1, R60.
+\bibitem{borgcross} P. Borg, \href{https://doi.org/10.1016/j.jcta.2011.12.002}{Cross-intersecting sub-families of hereditary families}, \emph{J. Combin. Theory Ser. A} \textbf{119} (2012), no.~4, 871--881. \href{https://arxiv.org/abs/1103.3858}{arXiv:1103.3858} (2011).
+\bibitem{borgsurvey} P. Borg, \href{https://arxiv.org/abs/1106.6144}{Intersecting families of sets and permutations: a survey}, in \emph{Advances in Mathematics Research}, vol.~16, Nova Science Publishers, 2011, 283--299.
+\bibitem{bw} D. Bulavka and R. Woodroofe, \href{https://arxiv.org/abs/2503.15608}{Strict Erd\H{o}s--Ko--Rado theorems for simplicial complexes}, arXiv:2503.15608 (2025).
+\bibitem{cfjn} M. Carrion, M. M. Fuentes, Z. Joseph, and A. Nappo, \href{https://arxiv.org/abs/2510.22103}{EKR-type theorems for pendant graph constructions}, arXiv:2510.22103 (2025).
+\bibitem{cll} F. Chang, H. Liu, and M. Liu, \href{https://arxiv.org/abs/2609.19123v1}{A proof of Chv\'atal's conjecture via a sharp correlation inequality}, arXiv:2609.19123v1 (2026).
+\bibitem{ekr} P. Erd\H{o}s, C. Ko, and R. Rado, \href{https://doi.org/10.1093/qmath/12.1.313}{Intersection theorems for systems of finite sets}, \emph{Quart. J. Math. Oxford} (2) \textbf{12} (1961), 313--320.
+\bibitem{fh} P. Frankl and G. Hurlbert, \href{https://doi.org/10.1016/j.disc.2023.113742}{On the Holroyd--Talbot conjecture for sparse graphs}, \emph{Discrete Math.} \textbf{347} (2024), no.~1, 113742.
+\bibitem{fot} P. Frankl, K. Ota, and N. Tokushige, \href{https://doi.org/10.1006/jcta.1996.0035}{Covers in uniform intersecting families and a counterexample to a conjecture of Lov\'asz}, \emph{J. Combin. Theory Ser. A} \textbf{74} (1996), no.~1, 33--42.
+\bibitem{ht} F. C. Holroyd and J. Talbot, \href{https://doi.org/10.1016/j.disc.2004.08.028}{Graphs with the Erd\H{o}s--Ko--Rado property}, \emph{Discrete Math.} \textbf{293} (2005), nos.~1--3, 165--176.
+\bibitem{survey} G. Hurlbert, \href{https://doi.org/10.1007/978-3-032-18810-6_10}{A survey of the Holroyd--Talbot conjecture}, in \emph{Sum(m)it280}, Bolyai Soc. Math. Stud.~\textbf{32}, Springer, 2026, 183--201. \href{https://arxiv.org/abs/2501.16144}{arXiv:2501.16144}.
+\bibitem{hk} G. Hurlbert and V. Kamat, \href{https://doi.org/10.1016/j.jcta.2010.11.017}{Erd\H{o}s--Ko--Rado theorems for chordal graphs and trees}, \emph{J. Combin. Theory Ser. A} \textbf{118} (2011), no.~3, 829--841.
+\bibitem{kup} A. Kupavskii, Intersection theorems for uniform subfamilies of hereditary families, to appear in \emph{Forum Math. Sigma}. \href{https://arxiv.org/abs/2311.02246}{arXiv:2311.02246} (2023).
+\bibitem{pw} Q. Peng and P. Wu, \href{https://doi.org/10.5281/zenodo.25019793}{Uniform trace inequalities and the Holroyd--Talbot conjecture for split, simplicial, and pendant graphs}, preprint, December 10, 2026. \href{https://doi.org/10.5281/zenodo.25019793}{doi:10.5281/zenodo.25019793}.
+\bibitem{sw} A. Scott and E. Wilmer, \href{https://doi.org/10.1112/jlms.12484}{Combinatorics in the exterior algebra and the Bollob\'as Two Families Theorem}, \emph{J. Lond. Math. Soc.} (2) \textbf{104} (2021), no.~4, 1812--1839.
+\bibitem{wu} Y. Wu, \href{https://wyj-math.pages.dev/papers/67251fe3-7f00-4542-85a3-03e167a1eea5}{A linear Erd\H{o}s--Ko--Rado theorem for hereditary families}, preprint, December 1, 2026.
+\end{thebibliography}
+\end{document}

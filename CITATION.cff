@@ -1,0 +1,45 @@
+cff-version: "1.2.0"
+message: "Please cite the accompanying preprint using the preferred citation."
+type: software
+title: "Exterior-rank sampling, cross-intersecting hereditary families, and the Holroyd–Talbot conjecture"
+version: "1.0.0"
+date-released: "2026-12-10"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+license: MIT
+keywords:
+  - hereditary families
+  - exterior algebra
+  - intersecting triples
+  - independent sets in trees
+  - 05D05
+  - 05C05
+  - 05C69
+  - 15A75
+preferred-citation:
+  type: unpublished
+  title: "Exterior-rank sampling, cross-intersecting hereditary families, and the Holroyd–Talbot conjecture"
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  version: "1.0.0"
+  date-released: "2026-12-10"
+  filename: "exterior_rank_hereditary_ekr_and_trees.pdf"
+  license: CC-BY-4.0

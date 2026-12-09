@@ -1,0 +1,104 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "publication-preprint"
+    },
+    "title": "Exterior-rank sampling, cross-intersecting hereditary families, and the Holroyd\u2013Talbot conjecture",
+    "publication_date": "2026-12-10",
+    "version": "1.0.0",
+    "publisher": "Zenodo",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Peng, Qian",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Wu, Peiwei",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0008-3096-1669"
+            }
+          ]
+        },
+        "affiliations": []
+      }
+    ],
+    "contributors": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Peng, Qian",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": [],
+        "role": {
+          "id": "contactperson"
+        }
+      }
+    ],
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "subjects": [
+      {
+        "subject": "Hereditary families"
+      },
+      {
+        "subject": "Intersecting families"
+      },
+      {
+        "subject": "Exterior algebra"
+      },
+      {
+        "subject": "Independent sets in trees"
+      },
+      {
+        "subject": "05D05"
+      },
+      {
+        "subject": "05C05"
+      },
+      {
+        "subject": "05C69"
+      },
+      {
+        "subject": "15A75"
+      }
+    ],
+    "description": "<p>For a uniform s-face of a hereditary family with minimum facet size at least m, the exterior product of general-position columns in dimension m belongs to a subspace with probability at most its relative dimension. The inequality is strict for nonzero proper subspaces in intermediate degrees when every facet has more than m vertices. Complementary exterior powers give a sharp avoidance inequality and a disjoint coupling of uniform faces from two different hereditary hosts.</p><p>Intersecting families with a two-point cover admit one distribution on the cover bounding their size by the weighted star degrees in every eligible host, including all mixed ranks k up to R at minimum facet size R + k. A common allocation also exists for families with independent exception wedges, including all families of diversity at most r. For triples the hereditary star bound holds at minimum facet size six, with every maximizer a full star from seven. Every intersecting family of maximum rank at most three admits the simultaneous mixed-rank bound across all hereditary hosts. On the seven-label triple majority the minimum fractional cost of covering by separate star ranks is 21/2, above the rank budget ten.</p><p>A martingale in the middle exterior power controls identifications of disjoint sets of labels. Restoring duplicate tails gives simultaneous mixed-rank trace inequalities on a clique with isolates. Both Holroyd&ndash;Talbot bounds follow in every rank for trees in which the internal vertices without a leaf neighbor induce at most one edge. The interval-graph bound reduces to mixed traces on induced restrictions of proper interval graphs. Small forest examples obstruct positive one-edge decompositions, erasure with unequal tails, and projection to one color class.</p><p>Facets of size 2r with vertex multiplicity at most two satisfy the star bound, including the triangle of overlapping facets. A common facet vertex gives a star bound when pairwise overlaps have at most r points. An intersecting trace on a c-point core gives a weighted star bound at minimum facet size 2r + c &minus; 3 by a decreasing-weight Boolean inequality.</p>"
+  },
+  "files": {
+    "enabled": true,
+    "default_preview": "exterior_rank_hereditary_ekr_and_trees.pdf"
+  }
+}
